@@ -1,7 +1,7 @@
 /**
- * SIPEDBD - Galeri 30 Chart Analitik & Simulasi
- * Menyajikan 30 visualisasi berbeda (Line, Pie, Doughnut, Bar, Stacked, Grouped,
- * Horizontal, Floating, Area, Stepped, Radar, Polar Area, Scatter, Bubble, Mixed, Gauge)
+ * SIPEDBD - Galeri 15 Chart Analitik & Simulasi
+ * Menyajikan 15 visualisasi berbeda (Line, Area, Bar, Pie, Doughnut, Stacked Bar,
+ * Polar Area, Bubble, Radar, Horizontal Bar, Grouped Bar, Gauge, & Mixed Chart)
  * lengkap dengan penjelasan singkat agar mudah dipahami di setiap kartu grafik.
  */
 
@@ -9,7 +9,6 @@
     const chartInstances = {};
     let isInitialized = false;
 
-    const FONT_BASE = { family: "Plus Jakarta Sans", weight: "600" };
     const GRID_COLOR = "rgba(226, 232, 240, 0.65)";
 
     function fmt(val) {
@@ -34,16 +33,15 @@
     }
 
     function buildChartDefinitions(data, sim) {
-        const monthly = data.monthly_series;
         const kec = data.kecamatan_clustered;
         const clusters = data.clusters_summary;
 
         return [
             // =====================================================
-            // KATEGORI 1: TREN WAKTU & DINAMIKA IKLIM (01 - 06)
+            // KATEGORI 1: TREN WAKTU & DINAMIKA IKLIM (01 - 03)
             // =====================================================
             {
-                id: "chart30-01",
+                id: "chart15-01",
                 num: "01",
                 cat: "tren",
                 catLabel: "Tren & Iklim",
@@ -77,14 +75,14 @@
                 })
             },
             {
-                id: "chart30-02",
+                id: "chart15-02",
                 num: "02",
                 cat: "tren",
                 catLabel: "Tren & Iklim",
                 typeBadge: "Area Chart",
                 badgeClass: "bg-indigo-100 text-indigo-800",
                 title: "Pola Rata-Rata Musiman Kasus per Bulan (Jan–Des)",
-                desc: "Menggambarkan rata-rata kasus setiap bulan dari gabungan data 2019–2024. Kurva berbentuk mangkuk terbalik membuktikan puncak penularan selalu terjadi pada Januari–Maret dan terendah pada Agustus.",
+                desc: "Menggambarkan rata-rata kasus setiap bulan dari gabungan data 2019–2024. Kurva membuktikan puncak penularan selalu terjadi pada Januari–Maret (musim hujan) dan titik terendah pada Agustus (kemarau).",
                 config: () => ({
                     type: "line",
                     data: {
@@ -109,139 +107,14 @@
                 })
             },
             {
-                id: "chart30-03",
+                id: "chart15-03",
                 num: "03",
-                cat: "tren",
-                catLabel: "Tren & Iklim",
-                typeBadge: "Mixed Chart",
-                badgeClass: "bg-purple-100 text-purple-800",
-                title: "Suhu Udara (°C) vs Kelembaban (%) Bulanan",
-                desc: "Menggabungkan batang kelembaban udara (%) dan garis suhu rata-rata (°C). Saat kelembaban di atas 82% dan suhu 26–27°C pada musim hujan, usia nyamuk Aedes lebih panjang sehingga risiko gigitan meningkat.",
-                config: () => ({
-                    type: "bar",
-                    data: {
-                        labels: sim.seasonal_profile.map(s => s.bulan),
-                        datasets: [
-                            {
-                                type: "line",
-                                label: "Suhu (°C)",
-                                data: sim.seasonal_profile.map(s => s.avg_suhu),
-                                borderColor: "#ef4444",
-                                backgroundColor: "#ef4444",
-                                borderWidth: 2.5,
-                                yAxisID: "ySuhu",
-                                tension: 0.3
-                            },
-                            {
-                                type: "bar",
-                                label: "Kelembaban (%)",
-                                data: sim.seasonal_profile.map(s => s.avg_kelembaban),
-                                backgroundColor: "rgba(14, 165, 233, 0.45)",
-                                borderRadius: 4,
-                                yAxisID: "yLembab"
-                            }
-                        ]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        plugins: { legend: { position: "top", labels: { boxWidth: 12, font: { size: 10, weight: "700" } } } },
-                        scales: {
-                            x: { grid: { display: false }, ticks: { font: { size: 10 } } },
-                            yLembab: { position: "left", min: 65, max: 95, title: { display: true, text: "Kelembaban (%)", font: { size: 10 } }, grid: { color: GRID_COLOR } },
-                            ySuhu: { position: "right", min: 24, max: 30, title: { display: true, text: "Suhu (°C)", font: { size: 10 } }, grid: { display: false } }
-                        }
-                    }
-                })
-            },
-            {
-                id: "chart30-04",
-                num: "04",
-                cat: "tren",
-                catLabel: "Tren & Iklim",
-                typeBadge: "Stepped Line",
-                badgeClass: "bg-teal-100 text-teal-800",
-                title: "Tren Angka Bebas Jentik (ABJ) vs Target Kemenkes 95%",
-                desc: "Grafik garis bertangga membandingkan capaian ABJ aktual bulanan terhadap garis batas target nasional 95%. Selama 2019–2024, rata-rata ABJ kota (90,19%) masih konsisten berada di bawah ambang aman.",
-                config: () => ({
-                    type: "line",
-                    data: {
-                        labels: monthly.map(m => m.periode),
-                        datasets: [
-                            {
-                                label: "ABJ Kota Aktual (%)",
-                                data: monthly.map(m => m.abj),
-                                borderColor: "#0d9488",
-                                borderWidth: 2,
-                                stepped: true,
-                                pointRadius: 0
-                            },
-                            {
-                                label: "Target Kemenkes (95%)",
-                                data: monthly.map(() => 95),
-                                borderColor: "#ef4444",
-                                borderDash: [5, 5],
-                                borderWidth: 2,
-                                pointRadius: 0
-                            }
-                        ]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        plugins: { legend: { position: "top", labels: { boxWidth: 12, font: { size: 10, weight: "700" } } } },
-                        scales: {
-                            x: { ticks: { maxTicksLimit: 12, font: { size: 9 } }, grid: { display: false } },
-                            y: { min: 85, max: 98, title: { display: true, text: "ABJ (%)", font: { size: 10 } }, grid: { color: GRID_COLOR } }
-                        }
-                    }
-                })
-            },
-            {
-                id: "chart30-05",
-                num: "05",
-                cat: "tren",
-                catLabel: "Tren & Iklim",
-                typeBadge: "Grouped Bar",
-                badgeClass: "bg-amber-100 text-amber-800",
-                title: "Perbandingan Tahun Basah (La Nina 2022) vs Kering (El Nino 2023)",
-                desc: "Membandingkan kasus bulanan tahun 2022 (hujan tinggi berkepanjangan) dengan 2023 (musim kemarau lebih panjang). Tahun La Nina memicu total kasus jauh lebih besar terutama pada kuartal pertama hingga Mei.",
-                config: () => ({
-                    type: "bar",
-                    data: {
-                        labels: sim.climate_years.bulan,
-                        datasets: [
-                            {
-                                label: "2022 (La Nina Basah)",
-                                data: sim.climate_years.y2022_lanina,
-                                backgroundColor: "#0284c7",
-                                borderRadius: 3
-                            },
-                            {
-                                label: "2023 (El Nino Kering)",
-                                data: sim.climate_years.y2023_elnino,
-                                backgroundColor: "#f59e0b",
-                                borderRadius: 3
-                            }
-                        ]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        plugins: { legend: { position: "top", labels: { boxWidth: 12, font: { size: 10, weight: "700" } } } },
-                        scales: baseCartesianScales("Bulan", "Jumlah Kasus")
-                    }
-                })
-            },
-            {
-                id: "chart30-06",
-                num: "06",
                 cat: "tren",
                 catLabel: "Tren & Iklim",
                 typeBadge: "Bar Chart",
                 badgeClass: "bg-blue-100 text-blue-800",
                 title: "Uji Korelasi Pearson: Pengaruh Jeda Waktu (Lag) Curah Hujan",
-                desc: "Mengukur kekuatan korelasi (r) curah hujan terhadap kasus DBD pada bulan yang sama hingga 3 bulan sesudahnya. Korelasi sangat kuat terjadi pada Lag 0 (r=0,93) dan Lag 1 bulan (r=0,78), lalu melemah drastis di Lag 2–3.",
+                desc: "Mengukur kekuatan hubungan (r) curah hujan terhadap kasus DBD pada bulan berjalan hingga 3 bulan berikutnya. Korelasi sangat kuat muncul pada Lag 0 (r=0,932) dan Lag 1 bulan (r=0,778), lalu melemah di Lag 2–3.",
                 config: () => ({
                     type: "bar",
                     data: {
@@ -266,11 +139,11 @@
             },
 
             // =====================================================
-            // KATEGORI 2: DEMOGRAFI, KLINIS & KEPARAHAN (07 - 12)
+            // KATEGORI 2: DEMOGRAFI, KLINIS & KEPARAHAN (04 - 06)
             // =====================================================
             {
-                id: "chart30-07",
-                num: "07",
+                id: "chart15-04",
+                num: "04",
                 cat: "demografi",
                 catLabel: "Demografi & Klinis",
                 typeBadge: "Pie Chart",
@@ -296,8 +169,8 @@
                 })
             },
             {
-                id: "chart30-08",
-                num: "08",
+                id: "chart15-05",
+                num: "05",
                 cat: "demografi",
                 catLabel: "Demografi & Klinis",
                 typeBadge: "Doughnut Chart",
@@ -323,36 +196,8 @@
                 })
             },
             {
-                id: "chart30-09",
-                num: "09",
-                cat: "demografi",
-                catLabel: "Demografi & Klinis",
-                typeBadge: "Bar Chart",
-                badgeClass: "bg-red-100 text-red-800",
-                title: "Tingkat Fatalitas (CFR %) Menurut Kelompok Usia",
-                desc: "Meski anak-anak (5–14 tahun) paling banyak tertular, grafik ini mengungkap rasio kematian (CFR) tertinggi justru dialami Lansia >44 tahun (2,02%) dan Balita <5 tahun (1,44%) karena imunitas dan komorbid.",
-                config: () => ({
-                    type: "bar",
-                    data: {
-                        labels: data.demografi.kelompok_umur.map(u => u.label),
-                        datasets: [{
-                            label: "CFR (%)",
-                            data: data.demografi.kelompok_umur.map(u => u.cfr),
-                            backgroundColor: ["#f59e0b", "#0284c7", "#10b981", "#dc2626"],
-                            borderRadius: 6
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        plugins: { legend: { display: false } },
-                        scales: baseCartesianScales("Kelompok Usia", "CFR (%)")
-                    }
-                })
-            },
-            {
-                id: "chart30-10",
-                num: "10",
+                id: "chart15-06",
+                num: "06",
                 cat: "demografi",
                 catLabel: "Demografi & Klinis",
                 typeBadge: "Stacked Bar",
@@ -381,107 +226,19 @@
                     };
                 }
             },
-            {
-                id: "chart30-11",
-                num: "11",
-                cat: "demografi",
-                catLabel: "Demografi & Klinis",
-                typeBadge: "Horizontal Bar",
-                badgeClass: "bg-cyan-100 text-cyan-800",
-                title: "Distribusi Status Perawatan Pasien di Faskes (Simulasi)",
-                desc: "Menggambarkan beban layanan kesehatan: 72% pasien memerlukan rawat inap bangsal untuk pemantauan trombosit, 21% rawat jalan/observasi ringan, dan 7% memerlukan perawatan intensif ICU/PICU.",
-                config: () => ({
-                    type: "bar",
-                    data: {
-                        labels: sim.hospital_care.labels,
-                        datasets: [{
-                            label: "Jumlah Pasien",
-                            data: sim.hospital_care.values,
-                            backgroundColor: ["#0284c7", "#10b981", "#dc2626"],
-                            borderRadius: 6
-                        }]
-                    },
-                    options: {
-                        indexAxis: "y",
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        plugins: { legend: { display: false } },
-                        scales: baseCartesianScales("Jumlah Pasien", "")
-                    }
-                })
-            },
-            {
-                id: "chart30-12",
-                num: "12",
-                cat: "demografi",
-                catLabel: "Demografi & Klinis",
-                typeBadge: "Line Chart",
-                badgeClass: "bg-orange-100 text-orange-800",
-                title: "Keterlambatan Datang ke Faskes vs Risiko Kematian (Simulasi)",
-                desc: "Memperlihatkan kenaikan risiko fatalitas ketika pasien baru dibawa ke fasilitas kesehatan setelah hari ke-4 demam (fase kritis kebocoran plasma). Deteksi dini di hari ke-1–2 menekan risiko kematian secara drastis.",
-                config: () => ({
-                    type: "line",
-                    data: {
-                        labels: sim.delay_cfr.labels,
-                        datasets: [{
-                            label: "Risiko CFR (%)",
-                            data: sim.delay_cfr.cfr_persen,
-                            borderColor: "#dc2626",
-                            backgroundColor: "rgba(220, 38, 38, 0.14)",
-                            borderWidth: 3,
-                            pointRadius: 5,
-                            fill: true,
-                            tension: 0.3
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        plugins: { legend: { display: false } },
-                        scales: baseCartesianScales("Hari Datang ke Faskes", "Risiko Kematian (%)")
-                    }
-                })
-            },
 
             // =====================================================
-            // KATEGORI 3: SPASIAL, KLASTER K-MEANS & LINGKUNGAN (13 - 18)
+            // KATEGORI 3: SPASIAL, KLASTER K-MEANS & LINGKUNGAN (07 - 09)
             // =====================================================
             {
-                id: "chart30-13",
-                num: "13",
-                cat: "spasial",
-                catLabel: "Spasial & Klaster",
-                typeBadge: "Pie Chart",
-                badgeClass: "bg-red-100 text-red-800",
-                title: "Pangsa Beban Kasus Berdasarkan Klaster Risiko K-Means",
-                desc: "Membuktikan prinsip Pareto dalam epidemiologi: hanya 6 kecamatan Zona Merah (30% wilayah) menyumbang 50,8% total kasus kota (15.277 kasus), sehingga intervensi harus diprioritaskan di zona ini.",
-                config: () => ({
-                    type: "pie",
-                    data: {
-                        labels: clusters.map(c => `${c.label.split(" (")[0]} (${c.jumlah_kecamatan} Kec)`),
-                        datasets: [{
-                            data: clusters.map(c => c.total_kasus),
-                            backgroundColor: clusters.map(c => c.warna),
-                            borderColor: "#ffffff",
-                            borderWidth: 2
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        plugins: { legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 10, weight: "700" } } } }
-                    }
-                })
-            },
-            {
-                id: "chart30-14",
-                num: "14",
+                id: "chart15-07",
+                num: "07",
                 cat: "spasial",
                 catLabel: "Spasial & Klaster",
                 typeBadge: "Polar Area",
                 badgeClass: "bg-purple-100 text-purple-800",
                 title: "Incidence Rate (IR per 100rb Penduduk) Top 8 Kecamatan",
-                desc: "Grafik Polar Area membandingkan kepadatan kasus relatif terhadap populasi penduduk (Incidence Rate) pada 8 kecamatan tertinggi. Semakin lebar juringnya, semakin tinggi risiko penularan per penduduk.",
+                desc: "Grafik Polar Area membandingkan kepadatan kasus relatif terhadap jumlah penduduk (Incidence Rate) pada 8 kecamatan tertinggi. Semakin lebar juringnya, semakin tinggi risiko penularan per penduduk.",
                 config: () => {
                     const top8 = [...kec].sort((a, b) => b.incidence_rate - a.incidence_rate).slice(0, 8);
                     return {
@@ -511,8 +268,8 @@
                 }
             },
             {
-                id: "chart30-15",
-                num: "15",
+                id: "chart15-08",
+                num: "08",
                 cat: "spasial",
                 catLabel: "Spasial & Klaster",
                 typeBadge: "Bubble Chart",
@@ -558,43 +315,8 @@
                 })
             },
             {
-                id: "chart30-16",
-                num: "16",
-                cat: "spasial",
-                catLabel: "Spasial & Klaster",
-                typeBadge: "Horizontal Bar",
-                badgeClass: "bg-rose-100 text-rose-800",
-                title: "Top 10 Kecamatan dengan Defisit ABJ Terparah (< 95%)",
-                desc: "Mengukur selisih kekurangan ABJ tiap kecamatan terhadap standar aman Kemenkes (95%). Kecamatan dengan selisih terbesar (> 7%) menjadi target utama pembersihan jentik door-to-door.",
-                config: () => {
-                    const topDeficit = [...kec]
-                        .map(k => ({ nama: k.nama, defisit: +(95 - k.avg_abj).toFixed(2), warna: k.cluster_warna }))
-                        .sort((a, b) => b.defisit - a.defisit)
-                        .slice(0, 10);
-                    return {
-                        type: "bar",
-                        data: {
-                            labels: topDeficit.map(d => d.nama),
-                            datasets: [{
-                                label: "Defisit dari Target 95% (%)",
-                                data: topDeficit.map(d => d.defisit),
-                                backgroundColor: topDeficit.map(d => d.warna),
-                                borderRadius: 4
-                            }]
-                        },
-                        options: {
-                            indexAxis: "y",
-                            responsive: true,
-                            maintainAspectRatio: false,
-                            plugins: { legend: { display: false } },
-                            scales: baseCartesianScales("Kekurangan ABJ (%)", "")
-                        }
-                    };
-                }
-            },
-            {
-                id: "chart30-17",
-                num: "17",
+                id: "chart15-09",
+                num: "09",
                 cat: "spasial",
                 catLabel: "Spasial & Klaster",
                 typeBadge: "Radar Chart",
@@ -622,51 +344,13 @@
                     }
                 })
             },
-            {
-                id: "chart30-18",
-                num: "18",
-                cat: "spasial",
-                catLabel: "Spasial & Klaster",
-                typeBadge: "Floating Bar",
-                badgeClass: "bg-red-100 text-red-800",
-                title: "Rentang Min–Maks Kasus Tahunan di 6 Kecamatan Zona Merah",
-                desc: "Batang melayang menunjukkan batas minimum hingga maksimum kasus per tahun (2019–2024) di tiap kecamatan Zona Merah. Rentang batang yang panjang menandakan fluktuasi wabah musiman yang ekstrem.",
-                config: () => ({
-                    type: "bar",
-                    data: {
-                        labels: sim.red_minmax.map(r => r.kecamatan),
-                        datasets: [{
-                            label: "Rentang Min - Maks Tahunan",
-                            data: sim.red_minmax.map(r => [r.min, r.max]),
-                            backgroundColor: "rgba(239, 68, 68, 0.75)",
-                            borderColor: "#b91c1c",
-                            borderWidth: 1.5,
-                            borderRadius: 6,
-                            borderSkipped: false
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        plugins: {
-                            legend: { display: false },
-                            tooltip: {
-                                callbacks: {
-                                    label: ctx => `Min: ${fmt(ctx.raw[0])} kasus | Maks: ${fmt(ctx.raw[1])} kasus/tahun`
-                                }
-                            }
-                        },
-                        scales: baseCartesianScales("Kecamatan Zona Merah", "Rentang Kasus / Tahun")
-                    }
-                })
-            },
 
             // =====================================================
-            // KATEGORI 4: MODEL MACHINE LEARNING & EVALUASI (19 - 24)
+            // KATEGORI 4: MODEL MACHINE LEARNING & EVALUASI (10 - 12)
             // =====================================================
             {
-                id: "chart30-19",
-                num: "19",
+                id: "chart15-10",
+                num: "10",
                 cat: "evaluasi",
                 catLabel: "Model & Evaluasi",
                 typeBadge: "Bar Chart",
@@ -693,14 +377,14 @@
                 })
             },
             {
-                id: "chart30-20",
-                num: "20",
+                id: "chart15-11",
+                num: "11",
                 cat: "evaluasi",
                 catLabel: "Model & Evaluasi",
                 typeBadge: "Line Chart",
                 badgeClass: "bg-sky-100 text-sky-800",
                 title: "Kurva Elbow Method K-Means (Inertia / SSE untuk k = 1 s/d 6)",
-                desc: "Evaluasi pemilihan jumlah klaster optimal. Penurunan nilai SSE melandai tajam membentuk 'siku' pada k = 3, membuktikan pembagian 3 zona (Merah, Kuning, Hijau) sudah paling efisien tanpa memecah wilayah secara berlebihan.",
+                desc: "Evaluasi pemilihan jumlah klaster optimal. Penurunan nilai SSE melandai tajam membentuk 'siku' pada k = 3 (titik merah), membuktikan pembagian 3 zona (Merah, Kuning, Hijau) sudah paling efisien.",
                 config: () => ({
                     type: "line",
                     data: {
@@ -726,8 +410,8 @@
                 })
             },
             {
-                id: "chart30-21",
-                num: "21",
+                id: "chart15-12",
+                num: "12",
                 cat: "evaluasi",
                 catLabel: "Model & Evaluasi",
                 typeBadge: "Horizontal Bar",
@@ -757,147 +441,13 @@
                     }
                 })
             },
-            {
-                id: "chart30-22",
-                num: "22",
-                cat: "evaluasi",
-                catLabel: "Model & Evaluasi",
-                typeBadge: "Bar Chart",
-                badgeClass: "bg-slate-200 text-slate-800",
-                title: "Distribusi Residual Error Model Holt-Winters (72 Bulan)",
-                desc: "Menunjukkan selisih (Aktual - Prediksi) dari waktu ke waktu. Batang yang menyebar seimbang di atas dan bawah garis nol menandakan model peramalan tidak bias ke satu arah.",
-                config: () => ({
-                    type: "bar",
-                    data: {
-                        labels: sim.residuals.labels,
-                        datasets: [{
-                            label: "Residual Error (Kasus)",
-                            data: sim.residuals.values,
-                            backgroundColor: sim.residuals.values.map(v => v >= 0 ? "rgba(14, 165, 233, 0.7)" : "rgba(239, 68, 68, 0.7)")
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        plugins: { legend: { display: false } },
-                        scales: {
-                            x: { ticks: { maxTicksLimit: 12, font: { size: 9 } }, grid: { display: false } },
-                            y: { title: { display: true, text: "Selisih Kasus", font: { size: 10 } }, grid: { color: GRID_COLOR } }
-                        }
-                    }
-                })
-            },
-            {
-                id: "chart30-23",
-                num: "23",
-                cat: "evaluasi",
-                catLabel: "Model & Evaluasi",
-                typeBadge: "Grouped Bar",
-                badgeClass: "bg-violet-100 text-violet-800",
-                title: "Proyeksi Kasus Per Kuartal: Tahun 2025 vs Tahun 2026",
-                desc: "Merangkum hasil peramalan 24 bulan ke depan per kuartal. Kuartal 1 (Jan–Mar) diproyeksikan sebagai beban puncak setiap tahun sehingga pengadaan stok logistik harus rampung pada Q4 tahun sebelumnya.",
-                config: () => ({
-                    type: "bar",
-                    data: {
-                        labels: sim.quarterly_forecast.labels,
-                        datasets: [
-                            {
-                                label: "Proyeksi 2025",
-                                data: sim.quarterly_forecast.y2025,
-                                backgroundColor: "#0284c7",
-                                borderRadius: 4
-                            },
-                            {
-                                label: "Proyeksi 2026",
-                                data: sim.quarterly_forecast.y2026,
-                                backgroundColor: "#8b5cf6",
-                                borderRadius: 4
-                            }
-                        ]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        plugins: { legend: { position: "top", labels: { boxWidth: 12, font: { size: 10, weight: "700" } } } },
-                        scales: baseCartesianScales("Kuartal", "Proyeksi Kasus")
-                    }
-                })
-            },
-            {
-                id: "chart30-24",
-                num: "24",
-                cat: "evaluasi",
-                catLabel: "Model & Evaluasi",
-                typeBadge: "Scatter Plot",
-                badgeClass: "bg-teal-100 text-teal-800",
-                title: "Korelasi Kepadatan Penduduk vs Incidence Rate (20 Kecamatan)",
-                desc: "Memvalidasi fitur kepadatan penduduk pada pemodelan K-Means: titik kecamatan dengan kepadatan tinggi cenderung memiliki Incidence Rate yang jauh lebih tinggi karena nyamuk mudah berpindah antar rumah.",
-                config: () => ({
-                    type: "scatter",
-                    data: {
-                        datasets: [1, 2, 3].map(cid => {
-                            const meta = clusters.find(c => c.cluster_id === cid);
-                            return {
-                                label: meta.label.split(" (")[0],
-                                data: kec.filter(k => k.cluster_id === cid).map(k => ({
-                                    x: k.kepadatan,
-                                    y: k.incidence_rate,
-                                    nama: k.nama
-                                })),
-                                backgroundColor: meta.warna,
-                                pointRadius: 7
-                            };
-                        })
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        plugins: {
-                            legend: { position: "top", labels: { boxWidth: 10, font: { size: 10, weight: "700" } } },
-                            tooltip: {
-                                callbacks: {
-                                    label: ctx => `${ctx.raw.nama}: Kepadatan ${fmt(ctx.raw.x)}/km² | IR ${ctx.raw.y}`
-                                }
-                            }
-                        },
-                        scales: baseCartesianScales("Kepadatan Penduduk (/km²)", "Incidence Rate (per 100rb)")
-                    }
-                })
-            },
 
             // =====================================================
-            // KATEGORI 5: OPERASIONAL LOGISTIK & INTERVENSI (25 - 30)
+            // KATEGORI 5: OPERASIONAL LOGISTIK & INTERVENSI (13 - 15)
             // =====================================================
             {
-                id: "chart30-25",
-                num: "25",
-                cat: "logistik",
-                catLabel: "Logistik & Intervensi",
-                typeBadge: "Doughnut Chart",
-                badgeClass: "bg-amber-100 text-amber-800",
-                title: "Tempat Penampungan Air Positif Jentik (Simulasi Survei Jumantik)",
-                desc: "Mengidentifikasi fokus lokasi perkembangbiakan nyamuk di permukiman warga: Bak Mandi/WC (38,4%) dan Tandon Air (24,6%) menyumbang lebih dari 60% temuan jentik, menegaskan pentingnya menguras rutin 3M Plus.",
-                config: () => ({
-                    type: "doughnut",
-                    data: {
-                        labels: sim.breeding_sites.labels,
-                        datasets: [{
-                            data: sim.breeding_sites.persen,
-                            backgroundColor: ["#0284c7", "#0ea5e9", "#f59e0b", "#ef4444", "#8b5cf6"],
-                            hoverOffset: 6
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        cutout: "58%",
-                        plugins: { legend: { position: "right", labels: { boxWidth: 10, font: { size: 10, weight: "600" } } } }
-                    }
-                })
-            },
-            {
-                id: "chart30-26",
-                num: "26",
+                id: "chart15-13",
+                num: "13",
                 cat: "logistik",
                 catLabel: "Logistik & Intervensi",
                 typeBadge: "Grouped Bar",
@@ -932,8 +482,8 @@
                 })
             },
             {
-                id: "chart30-27",
-                num: "27",
+                id: "chart15-14",
+                num: "14",
                 cat: "logistik",
                 catLabel: "Logistik & Intervensi",
                 typeBadge: "Gauge Chart",
@@ -961,14 +511,14 @@
                 })
             },
             {
-                id: "chart30-28",
-                num: "28",
+                id: "chart15-15",
+                num: "15",
                 cat: "logistik",
                 catLabel: "Logistik & Intervensi",
                 typeBadge: "Mixed Chart",
                 badgeClass: "bg-indigo-100 text-indigo-800",
                 title: "Alokasi Anggaran Mitigasi (Juta Rp) vs Penurunan Kasus (Simulasi)",
-                desc: "Menunjukkan strategi efisiensi biaya: penganggaran preventif terbesar pada Q4 sebelum puncak hujan (Rp 920 Juta) menghasilkan dampak penurunan lonjakan kasus tertinggi sebesar 34%.",
+                desc: "Menggabungkan batang anggaran dan garis penurunan kasus. Fokus anggaran preventif terbesar di Q4 sebelum puncak musim hujan (Rp 920 Juta) menghasilkan dampak penurunan lonjakan kasus tertinggi sebesar 34%.",
                 config: () => ({
                     type: "bar",
                     data: {
@@ -1002,91 +552,6 @@
                             x: { grid: { display: false }, ticks: { font: { size: 10 } } },
                             yRp: { position: "left", title: { display: true, text: "Anggaran (Juta Rp)", font: { size: 10 } }, grid: { color: GRID_COLOR } },
                             yPct: { position: "right", min: 0, max: 45, title: { display: true, text: "Penurunan Kasus (%)", font: { size: 10 } }, grid: { display: false } }
-                        }
-                    }
-                })
-            },
-            {
-                id: "chart30-29",
-                num: "29",
-                cat: "logistik",
-                catLabel: "Logistik & Intervensi",
-                typeBadge: "Polar Area",
-                badgeClass: "bg-teal-100 text-teal-800",
-                title: "Frekuensi Kegiatan Pengendalian Vektor Tahunan (Simulasi)",
-                desc: "Membandingkan porsi pelaksanaan program lapangan. Pendekatan preventif berbasis warga (PSN 3M Plus dan Inspeksi Jumantik) jauh lebih sering dilakukan dibanding fogging fokus yang hanya bersifat reaktif.",
-                config: () => ({
-                    type: "polarArea",
-                    data: {
-                        labels: sim.vector_ops.labels,
-                        datasets: [{
-                            data: sim.vector_ops.frekuensi,
-                            backgroundColor: [
-                                "rgba(16, 185, 129, 0.78)",
-                                "rgba(14, 165, 233, 0.78)",
-                                "rgba(99, 102, 241, 0.78)",
-                                "rgba(245, 158, 11, 0.78)",
-                                "rgba(239, 68, 68, 0.78)"
-                            ]
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        plugins: { legend: { position: "right", labels: { boxWidth: 10, font: { size: 10, weight: "600" } } } }
-                    }
-                })
-            },
-            {
-                id: "chart30-30",
-                num: "30",
-                cat: "logistik",
-                catLabel: "Logistik & Intervensi",
-                typeBadge: "Line Chart",
-                badgeClass: "bg-emerald-100 text-emerald-800",
-                title: "Skenario Proyeksi 2025–2026: Baseline vs Intervensi ABJ ≥ 95%",
-                desc: "Simulasi perbandingan 3 kurva proyeksi ke depan: jika tidak ada intervensi tambahan (garis merah), kasus tetap tinggi; dengan intervensi agresif menaikkan ABJ hingga ≥95% (garis hijau), puncak wabah dapat ditekan hingga 32%.",
-                config: () => ({
-                    type: "line",
-                    data: {
-                        labels: sim.intervention_scenarios.periods,
-                        datasets: [
-                            {
-                                label: "Tanpa Intervensi Baru (Baseline)",
-                                data: sim.intervention_scenarios.baseline,
-                                borderColor: "#ef4444",
-                                borderWidth: 2.5,
-                                pointRadius: 2,
-                                tension: 0.25
-                            },
-                            {
-                                label: "Intervensi Standar (-14%)",
-                                data: sim.intervention_scenarios.standar,
-                                borderColor: "#f59e0b",
-                                borderDash: [5, 4],
-                                borderWidth: 2,
-                                pointRadius: 0,
-                                tension: 0.25
-                            },
-                            {
-                                label: "Intervensi Agresif ABJ ≥95% (-32%)",
-                                data: sim.intervention_scenarios.agresif,
-                                borderColor: "#10b981",
-                                backgroundColor: "rgba(16, 185, 129, 0.14)",
-                                borderWidth: 3,
-                                pointRadius: 2,
-                                fill: true,
-                                tension: 0.25
-                            }
-                        ]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        plugins: { legend: { position: "top", labels: { boxWidth: 10, font: { size: 10, weight: "700" } } } },
-                        scales: {
-                            x: { ticks: { maxTicksLimit: 12, font: { size: 9 } }, grid: { display: false } },
-                            y: { title: { display: true, text: "Proyeksi Kasus / Bulan", font: { size: 10 } }, grid: { color: GRID_COLOR } }
                         }
                     }
                 })
@@ -1139,7 +604,6 @@
                 }
             });
 
-            // Setup filter kategori
             const filterBtns = document.querySelectorAll(".charts30-filter-btn");
             const countBadge = document.getElementById("charts30-visible-count");
             filterBtns.forEach(btn => {
