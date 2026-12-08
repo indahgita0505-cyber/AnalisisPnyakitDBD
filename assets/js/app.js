@@ -91,6 +91,10 @@ document.addEventListener("DOMContentLoaded", function () {
                         clusterScatterChart.resize();
                         clusterScatterChart.update();
                     }, 100);
+                } else if (target === "charts30") {
+                    if (typeof window.initCharts30Gallery === "function") {
+                        window.initCharts30Gallery(data, window.DBD_SIM_DATA);
+                    }
                 }
             });
         });

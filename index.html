@@ -144,6 +144,17 @@
                         </svg>
                         <span>Manajemen Dataset</span>
                     </button>
+                    <button data-tab="charts30" data-title="Galeri 30 Chart Analitik" class="nav-tab">
+                        <span class="tab-dot"></span>
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                            aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z" />
+                        </svg>
+                        <span>Galeri 30 Chart</span>
+                    </button>
                 </div>
                 <!-- Integrated sleek Active Tab Pill on large screens -->
                 <div
@@ -535,6 +546,9 @@
                 <div class="h-80 w-full">
                     <canvas id="chart-trend-cases"></canvas>
                 </div>
+                <div class="mt-4 p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-xs text-slate-700 leading-relaxed">
+                    <span class="font-bold text-slate-900">Penjelasan:</span> Grafik kombinasi garis & batang ini menunjukkan bahwa setiap kali curah hujan (batang abu-abu) meningkat di awal musim hujan, kasus DBD (garis biru) ikut melonjak tajam dalam rentang waktu 0–1 bulan berikutnya.
+                </div>
             </div>
 
             <!-- Insight Boxes for Trends -->
@@ -642,29 +656,44 @@
 
             <div class="grid md:grid-cols-3 gap-6">
                 <!-- Age Donut Chart -->
-                <div class="glass-card p-5 rounded-2xl border border-slate-200 shadow-sm">
-                    <h4 class="text-sm font-bold text-slate-900 mb-1">Distribusi Kelompok Umur</h4>
-                    <p class="text-[11px] text-slate-500 mb-3">Usia 5-14 tahun menyumbang 42% kasus total.</p>
-                    <div class="h-64">
-                        <canvas id="chart-age-distribution"></canvas>
+                <div class="glass-card p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <h4 class="text-sm font-bold text-slate-900 mb-1">Distribusi Kelompok Umur</h4>
+                        <p class="text-[11px] text-slate-500 mb-3">Usia 5-14 tahun menyumbang 42% kasus total.</p>
+                        <div class="h-64">
+                            <canvas id="chart-age-distribution"></canvas>
+                        </div>
+                    </div>
+                    <div class="mt-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 text-[11px] text-slate-700 leading-relaxed">
+                        <span class="font-bold text-slate-900">Penjelasan:</span> Diagram donat menunjukkan proporsi kasus terbanyak pada Anak-anak usia 5–14 tahun (12.655 kasus), diikuti Dewasa Produktif, Balita, dan Lansia.
                     </div>
                 </div>
 
                 <!-- Gender Chart -->
-                <div class="glass-card p-5 rounded-2xl border border-slate-200 shadow-sm">
-                    <h4 class="text-sm font-bold text-slate-900 mb-1">Perbandingan Gender</h4>
-                    <p class="text-[11px] text-slate-500 mb-3">Proporsi infeksi antara Laki-laki vs Perempuan.</p>
-                    <div class="h-64">
-                        <canvas id="chart-gender-distribution"></canvas>
+                <div class="glass-card p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <h4 class="text-sm font-bold text-slate-900 mb-1">Perbandingan Gender</h4>
+                        <p class="text-[11px] text-slate-500 mb-3">Proporsi infeksi antara Laki-laki vs Perempuan.</p>
+                        <div class="h-64">
+                            <canvas id="chart-gender-distribution"></canvas>
+                        </div>
+                    </div>
+                    <div class="mt-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 text-[11px] text-slate-700 leading-relaxed">
+                        <span class="font-bold text-slate-900">Penjelasan:</span> Pie chart memperlihatkan sebaran yang hampir berimbang antara pasien Laki-laki (15.629 kasus / 52%) dan Perempuan (14.417 kasus / 48%).
                     </div>
                 </div>
 
                 <!-- Top 10 Kecamatan Horizontal Bar -->
-                <div class="glass-card p-5 rounded-2xl border border-slate-200 shadow-sm">
-                    <h4 class="text-sm font-bold text-slate-900 mb-1">Top 10 Kecamatan Tertinggi</h4>
-                    <p class="text-[11px] text-slate-500 mb-3">Warna batang mencerminkan zonasi risiko K-Means.</p>
-                    <div class="h-64">
-                        <canvas id="chart-top-kecamatan"></canvas>
+                <div class="glass-card p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <h4 class="text-sm font-bold text-slate-900 mb-1">Top 10 Kecamatan Tertinggi</h4>
+                        <p class="text-[11px] text-slate-500 mb-3">Warna batang mencerminkan zonasi risiko K-Means.</p>
+                        <div class="h-64">
+                            <canvas id="chart-top-kecamatan"></canvas>
+                        </div>
+                    </div>
+                    <div class="mt-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 text-[11px] text-slate-700 leading-relaxed">
+                        <span class="font-bold text-slate-900">Penjelasan:</span> Batang horizontal mengurutkan 10 kecamatan dengan akumulasi kasus terbesar selama 2019–2024; 6 peringkat teratas berwarna merah (Zona Merah).
                     </div>
                 </div>
             </div>
@@ -768,6 +797,9 @@
                 <div class="h-80 w-full">
                     <canvas id="chart-forecast-canvas"></canvas>
                 </div>
+                <div class="mt-4 p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-xs text-slate-700 leading-relaxed">
+                    <span class="font-bold text-slate-900">Penjelasan:</span> Garis hitam adalah data historis 2019–2024, sedangkan garis merah merupakan proyeksi 24 bulan (2025–2026) menggunakan model Holt-Winters beserta area bayangan merah sebagai rentang perkiraan (95% Confidence Interval).
+                </div>
             </div>
 
             <!-- Interactive What-If Scenario Simulator -->
@@ -846,6 +878,9 @@
                     kasus tinggi dan ABJ di bawah standar nasional (&lt; 95%).</p>
                 <div class="h-80 w-full">
                     <canvas id="chart-cluster-scatter"></canvas>
+                </div>
+                <div class="mt-4 p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-xs text-slate-700 leading-relaxed">
+                    <span class="font-bold text-slate-900">Penjelasan:</span> Setiap titik mewakili 1 kecamatan. Kecamatan di posisi kiri atas (ABJ rendah tetapi kasus tinggi) terklasifikasi ke Zona Merah (prioritas intervensi utama), sedangkan kanan bawah (ABJ tinggi dan kasus rendah) masuk Zona Hijau.
                 </div>
             </div>
         </section>
@@ -1006,6 +1041,65 @@
             </div>
         </section>
 
+        <!-- ==================================================== -->
+        <!-- FITUR 9: GALERI 30 CHART ANALITIK & SIMULASI -->
+        <!-- ==================================================== -->
+        <section id="tab-charts30" class="tab-pane hidden space-y-6">
+            <!-- Header & Ringkasan Metodologi Big Data -->
+            <div class="glass-card p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[10px] font-black uppercase tracking-wider">
+                            Eksplorasi Visual Multi-Dimensi
+                        </span>
+                        <h3 class="text-lg font-black text-slate-900 mt-1">Galeri 30 Chart Analitik & Simulasi SIPEDBD</h3>
+                        <p class="text-xs text-slate-600 mt-0.5">Menyajikan 30 grafik berbeda (Line, Bar, Pie, Doughnut, Stacked, Grouped, Horizontal, Floating, Area, Stepped, Radar, Polar Area, Scatter, Bubble, Mixed, & Gauge) lengkap dengan deskripsi di setiap kartu.</p>
+                    </div>
+                    <span id="charts30-visible-count" class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-extrabold whitespace-nowrap">
+                        30 Grafik Ditampilkan
+                    </span>
+                </div>
+
+                <!-- Ringkasan Teknis Dataset, Model, Evaluasi & UI Web -->
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-3 border-t border-slate-200 text-xs">
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+                        <div class="font-extrabold text-slate-900 mb-1">1. Dataset Sistem</div>
+                        <p class="text-slate-600 leading-relaxed">11.520 baris granular (2019–2024, 72 bulan, 20 kecamatan, 19 variabel epidemiologi & iklim BMKG) berisi 30.046 kasus & 322 kematian, ditambah data simulasi terkalibrasi klinis & logistik.</p>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+                        <div class="font-extrabold text-slate-900 mb-1">2. Model & Alasan</div>
+                        <p class="text-slate-600 leading-relaxed"><strong>Holt-Winters Additive</strong> (menangkap siklus musiman tahunan DBD), <strong>K-Means (k=3)</strong> (segmentasi zonasi risiko multi-fitur), & <strong>Korelasi Pearson</strong> (uji jeda waktu curah hujan).</p>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+                        <div class="font-extrabold text-slate-900 mb-1">3. Evaluasi & Hasil</div>
+                        <p class="text-slate-600 leading-relaxed">Time Series: <strong>MAE 100,88</strong>, <strong>RMSE 143,25</strong>, <strong>MAPE 34,11%</strong> (unggul vs Moving Avg 87,87% & Linear 130,59%). K-Means: <strong>Elbow k=3</strong> & <strong>Silhouette 0,45</strong>. Korelasi Lag-1: <strong>r = +0,78</strong>.</p>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+                        <div class="font-extrabold text-slate-900 mb-1">4. Penerapan di UI Web</div>
+                        <p class="text-slate-600 leading-relaxed">Seluruh hasil model diterapkan ke KPI Dashboard, Grafik Tren, Web GIS Leaflet, Demografi, Proyeksi + Simulator ABJ, Klaster K-Means, & Galeri 30 Chart berdeskripsi.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filter Kategori 30 Chart -->
+            <div class="glass-card p-3.5 rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                <span class="text-xs font-bold text-slate-700">Filter Kategori Grafik:</span>
+                <div class="flex flex-wrap gap-2 text-xs font-bold">
+                    <button class="charts30-filter-btn px-3 py-1.5 rounded-lg bg-sky-600 text-white transition shadow-xs" data-cat="all">Semua (30)</button>
+                    <button class="charts30-filter-btn px-3 py-1.5 rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition" data-cat="tren">Tren & Iklim (6)</button>
+                    <button class="charts30-filter-btn px-3 py-1.5 rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition" data-cat="demografi">Demografi & Klinis (6)</button>
+                    <button class="charts30-filter-btn px-3 py-1.5 rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition" data-cat="spasial">Spasial & Klaster (6)</button>
+                    <button class="charts30-filter-btn px-3 py-1.5 rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition" data-cat="evaluasi">Model & Evaluasi (6)</button>
+                    <button class="charts30-filter-btn px-3 py-1.5 rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition" data-cat="logistik">Logistik & Intervensi (6)</button>
+                </div>
+            </div>
+
+            <!-- Grid 30 Charts (Diisi otomatis oleh assets/js/charts30.js) -->
+            <div id="charts30-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- 30 Chart Cards -->
+            </div>
+        </section>
+
     </main>
 
     <!-- Footer -->
@@ -1057,6 +1151,8 @@
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
         integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
     <script src="assets/js/data.js"></script>
+    <script src="assets/js/sim_charts_data.js"></script>
+    <script src="assets/js/charts30.js"></script>
     <script src="assets/js/app.js"></script>
 </body>
 
